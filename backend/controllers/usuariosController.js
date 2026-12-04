@@ -25,30 +25,6 @@ async function buscar(req, res) {
     }
 }
 
-async function cadastrar(req, res) {
-    try {
-        const { cpf, senha, nomeCompleto, dataNascimento, email, telefone } = req.body;
-
-        const { iv, tag, valorCriptografado } = criptografar(cpf);
-        const { salt, hash } = await gerarHashSenha(senha);
-
-        const usuario = await usuariosModel.criar({
-            cpf: valorCriptografado,
-            cpfIv: iv,
-            cpfTag: tag,
-            nomeCompleto,
-            dataNascimento,
-            email,
-            telefone,
-            senhaHash: hash,
-            senhaSalt: salt
-        });
-
-        res.status(201).json(usuario);
-    } catch (erro) {
-        res.status(500).json({ erro: "Erro ao cadastrar usuário" });
-    }
-}
 
 async function editar(req, res) {
     try {

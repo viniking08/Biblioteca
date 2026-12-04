@@ -33,7 +33,8 @@ CREATE TABLE Usuarios (
     telefone BIGINT UNIQUE NOT NULL,
     dataNascimento DATE NOT NULL,
     senhaHash BINARY(64) NOT NULL,
-    senhaSalt BINARY(16) NOT NULL
+    senhaSalt BINARY(16) NOT NULL,
+    tipo ENUM('usuario', 'admin') NOT NULL DEFAULT 'usuario'
 );
 
 CREATE TABLE emprestimos (
