@@ -2,7 +2,7 @@ const db = require("../config/database");
 
 async function buscarTodos() {
     const sql = `
-        SELECT id, nomeCompleto, email, telefone, dataNascimento
+        SELECT id, nomeCompleto, email, telefone, dataNascimento, tipo
         FROM Usuarios;
     `;
     const [resultado] = await db.execute(sql);
@@ -11,9 +11,9 @@ async function buscarTodos() {
 }
 
 async function buscarPorId(id) {
-    // não devolve cpf, hash nem salt
+    // não devolve cpf, hash nem salt (o tipo é usado no middleware de autenticação)
     const sql = `
-        SELECT id, nomeCompleto, email, telefone, dataNascimento
+        SELECT id, nomeCompleto, email, telefone, dataNascimento, tipo
         FROM Usuarios
         WHERE id = ?;
     `;
@@ -22,10 +22,10 @@ async function buscarPorId(id) {
     return resultado[0] || null;
 }
 
-// usada no login: precisa do hash e do salt
+// usada no login: precisa do hash, do salt e do tipo (pro token)
 async function buscarPorEmail(email) {
     const sql = `
-        SELECT id, nomeCompleto, email, senhaHash, senhaSalt
+        SELECT id, nomeCompleto, email, senhaHash, senhaSalt, tipo
         FROM Usuarios
         WHERE email = ?;
     `;

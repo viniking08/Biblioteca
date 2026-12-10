@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Início - Libris</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans&family=Instrument+Serif&family=Inter&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../styles/style.css">
+
+    <script src="../scripts/inicio.js" defer></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous" defer></script>
+</head>
+
+<body>
+    <nav class="menuLateral">
+        <div class="topoMenu">
+            <i class="bi bi-book"></i>
+            Biblioteca
+            <button class="btnVoltar" onclick="history.back()"><i class="bi bi-arrow-left"></i></button>
+        </div>
+
+        <div class="itensMenu">
+            <a href="inicio.html" class="itemMenu ativo"><i class="bi bi-signpost-split-fill"></i> Início</a>
+            <a href="emprestimos.html" class="itemMenu"><i class="bi bi-calendar-fill"></i> Empréstimos</a>
+            <a href="admin-autores.html" class="itemMenu" id="linkAdmin" style="display: none;"><i class="bi bi-person-gear"></i> Admin</a>
+        </div>
+
+        <a href="#" class="itemMenu itemSair" id="btnSair"><i class="bi bi-box-arrow-right"></i> Sair</a>
+    </nav>
+
+    <main class="conteudo">
+        <header class="banner">
+            <h1>Libris</h1>
+            <p>Sua biblioteca, sempre com você</p>
+        </header>
+
+        <section class="paginaInterna">
+            <div class="topoPagina">
+                <h1>Destaques</h1>
+                <input type="text" id="pesquisa" class="pesquisa" placeholder="Pesquisar">
+            </div>
+
+            <section id="livrosGrid">
+
+            </section>
+        </section>
+
+
+        <div class="modal fade" id="modalLivro" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content modalVermelho">
+
+                    <button type="button" class="btnFechar" data-bs-dismiss="modal">X</button>
+
+                    <div class="fundoCapa">
+                        <img id="capaLivro" src="" alt="">
+                    </div>
+
+                    <div class="infoLivro">
+                        <p>Nome: <span id="tituloLivro"></span></p>
+                        <p class="fs-6">Ano: <span id="anoLivro"></span> | Páginas: <span id="paginasLivro"></span></p>
+                        <p class="fs-6" id="sinopseLivro"></p>
+                    </div>
+
+                    <div class="text-center">
+                        <button class="btnRosa" id="btnEmprestar">Pegar Emprestado</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+</body>
+</html>

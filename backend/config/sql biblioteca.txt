@@ -1,3 +1,5 @@
+SET NAMES utf8mb4;
+
 DROP DATABASE IF EXISTS biblioteca;
 CREATE DATABASE biblioteca;
 USE biblioteca;
@@ -89,6 +91,10 @@ INSERT INTO Usuarios (id, nomeCompleto, cpf, cpfIv, cpfTag, email, telefone, dat
 (2, 'Maria Oliveira', 0xe879c9a91b4720794b783f6eca3d, 0xfe0f68db05a36735144e0093, 0x1c95367a6d2e467de1ffdbb7c0041c6f, 'maria@email.com', 47988882222, '1998-07-22', 0x6aa4a3ebba9fde20da0809a4b6a3ae9abe76c354d2c9c674c57241f39eeb75927c3cb1b6a9f6fd3c9a52b25ff3999eab4835346cf1da83d27b1061ee0baa7970, 0xeaf9b737b408aa5d95a4c82eff6bc002),
 (3, 'Pedro Santos', 0x294e1826318016364c2102337e04, 0x2ca36057a0da56a35f6d94c9, 0x4180330f7392730d40f94194ff83335b, 'pedro@email.com', 47977773333, '2002-11-08', 0xce6ca5536ab4385b4d8bb2fc4100e947f64c1ebb475fda0dd23145b6b6b7a44f8e1659648f94e54191fcfb15941158a05e0a80c143039311775c8ab8ce169e1b, 0xd7194436b0e0c79345407d08985e9264),
 (4, 'Ana Costa', 0x2736efc39f5adca6d59589097bc0, 0xaf3d44c17a1e3e7916ea7bda, 0xe1072ab76027df2bcb61e9bb5b90cd8a, 'ana@email.com', 47966664444, '1999-05-30', 0x3e65bba9b8be788c0a1322aad80a36c196ebc0cdd354393baf5878be2970872fc979f0cd42797ef13f63e9c5d9183c5a4693fcc1c6a8a7a27e53b3044a6ab966, 0x2d2dc36ea7b4550d11bc4eca27652ed6);
+
+-- admin de teste: email admin@email.com / senha admin123
+INSERT INTO Usuarios (id, nomeCompleto, cpf, cpfIv, cpfTag, email, telefone, dataNascimento, senhaHash, senhaSalt, tipo) VALUES
+(5, 'Administrador', 0xdcf8867340d537488c620c, 0xdb859bce23f4de7002a0b38c, 0x705bea5f38a454d2dd75a6cb978b01c5, 'admin@email.com', 47955555555, '1990-01-01', 0x37694a5547dcd04500d396469c936e7b54e2da29f03286034b228113b94aad09cec84087859b426db0d647d2bd8a3dcf7937b5e43bd769f33e3144a0d98f2c27, 0x7a08401d26bc4c5c35cf0ba1f519f58e, 'admin');
 
 INSERT INTO emprestimos VALUES
 (1, '2026-09-01', '2026-09-15', 1, 2),

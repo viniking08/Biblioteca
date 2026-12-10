@@ -1,12 +1,17 @@
 const express = require("express");
 const router = express.Router();
 const autoresController = require("../controllers/autoresController");
+const autenticacao = require("../middleware/autenticacaoMiddleware");
+const autorizacao = require("../middleware/autorizacaoMiddleware");
 
-router.get("/", autoresController.buscarAutores);
-router.get("/:id", autoresController.buscarAutoresPorId);
-router.post("/", autoresController.criarAutores);
-router.put("/:id", autoresController.editarAutores);
-router.delete("/:id", autoresController.excluirAutores);
-router.get("/:id/livros", autoresController.buscarLivrosAutor);
+// consultar (qualquer usuario logado)
+router.get("/", autenticacao, autoresController.buscarAutores);
+router.get("/:id", autenticacao, autoresController.buscarAutoresPorId);
+router.get("/:id/livros", autenticacao, autoresController.buscarLivrosAutor);
+
+// gerenciar (so admin)
+router.post("/", autenticacao, autorizacao("admin"), autoresController.criarAutores);
+router.put("/:id", autenticacao, autorizacao("admin"), autoresController.editarAutores);
+router.delete("/:id", autenticacao, autorizacao("admin"), autoresController.excluirAutores);
 
 module.exports = router;

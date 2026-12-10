@@ -8,6 +8,15 @@ const buscarTodos = async () => {
     return emprestimos;
 }
 
+const buscarPorUsuario = async (usuarios_id) => {
+    const [emprestimos] = await db.query(
+        "SELECT * FROM emprestimos WHERE usuarios_id = ?",
+        [usuarios_id]
+    );
+
+    return emprestimos;
+}
+
 const buscarPorId = async (id) => {
     const [emprestimos] = await db.query(
         "SELECT * FROM emprestimos WHERE id = ?",
@@ -56,6 +65,7 @@ const excluir = async (id) => {
 
 module.exports = {
     buscarTodos,
+    buscarPorUsuario,
     buscarPorId,
     criar,
     editar,

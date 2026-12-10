@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Libris</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans&family=Instrument+Serif&family=Inter&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../styles/style.css">
+
+    <script src="../scripts/login.js" defer></script>
+</head>
+
+<body>
+    <main class="telaLogin">
+        <section class="ladoVermelho">
+            <div>
+                <p class="frase">“UM LIVRO É UM SONHO QUE VOCÊ SEGURA NAS MÃOS”</p>
+                <p class="autorFrase">-  Monteiro Lobato</p>
+            </div>
+            <p class="logoLibris">Libris</p>
+        </section>
+
+        <section class="ladoBranco">
+            <h1>Olá,<br>bem vindo ao Libris!</h1>
+
+            <p class="subtitulo">Utilize seu usuário e senha para realizar o login no sistema</p>
+
+            <form id="formLogin">
+                <div class="campo">
+                    <i class="bi bi-person"></i>
+                    <input type="email" id="email" class="inputCinza" placeholder="Email" required>
+                </div>
+
+                <div class="campo">
+                    <i class="bi bi-lock"></i>
+                    <input type="password" id="senha" class="inputCinza" placeholder="Senha" required>
+                </div>
+
+                <p class="mensagemErro text-center" id="mensagemErro"></p>
+
+                <div class="text-center">
+                    <button type="submit" class="btnVermelho">Login</button>
+                </div>
+            </form>
+
+            <p class="linkConta">Não possui uma conta? <a href="cadastro.html">Cadastrar-se</a></p>
+        </section>
+    </main>
+</body>
+</html>

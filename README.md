@@ -80,37 +80,56 @@ O projeto permite cadastrar, consultar, editar e excluir informações de autore
 - Editar usuário
 - Excluir usuário
 
+## Autenticação (JWT)
+
+O login devolve um token, que precisa ir no header de todas as outras rotas:
+
+    Authorization: Bearer <token>
+
+- `middleware/autenticacaoMiddleware.js`: confere o token e coloca `req.usuario` (id e tipo)
+- `middleware/autorizacaoMiddleware.js`: libera a rota só para os tipos permitidos, ex: `autorizacao("admin")`
+
+Admin de teste (vem no script do banco): `admin@email.com` / `admin123`
+
 ## Rotas principais
 
-| Método | Rota | Função |
+Acesso: **público** = sem token, **logado** = qualquer usuário com token, **admin** = só admin
 
-| GET | `/autores` | Lista autores |
-| GET | `/autores/:id` | Busca autor |
-| POST | `/autores` | Cria autor |
-| PUT | `/autores/:id` | Edita autor |
-| DELETE | `/autores/:id` | Exclui autor |
-| GET | `/autores/:id/livros` | Busca livros do autor |
-| GET | `/livros` | Lista livros |
-| GET | `/livros/:id` | Busca livro |
-| POST | `/livros` | Cria livro |
-| PUT | `/livros/:id` | Edita livro |
-| DELETE | `/livros/:id` | Exclui livro |
-| GET | `/livros/:id/emprestimos` | Busca empréstimos do livro |
-| GET | `/emprestimos` | Lista empréstimos |
-| GET | `/emprestimos/:id` | Busca empréstimo |
-| POST | `/emprestimos` | Cria empréstimo |
-| PUT | `/emprestimos/:id` | Edita empréstimo |
-| DELETE | `/emprestimos/:id` | Exclui empréstimo |
-| GET | `/generos` | Lista gêneros |
-| GET | `/generos/:id` | Busca gênero |
-| POST | `/generos` | Cria gênero |
-| PUT | `/generos/:id` | Edita gênero |
-| DELETE | `/generos/:id` | Exclui gênero |
-| GET | `/usuarios` | Lista usuários |
-| GET | `/usuarios/:id` | Busca usuário |
-| POST | `/usuarios` | Cria usuário |
-| PUT | `/usuarios/:id` | Edita usuário |
-| DELETE | `/usuarios/:id` | Exclui usuário |
+| Método | Rota | Função | Acesso |
+| :-- | :-- | :-- | :-- |
+| POST | `/auth/cadastrar` | Cria conta de usuário | público |
+| POST | `/auth/login` | Faz login e devolve o token | público |
+| GET | `/autores` | Lista autores | logado |
+| GET | `/autores/:id` | Busca autor | logado |
+| GET | `/autores/:id/livros` | Busca livros do autor | logado |
+| POST | `/autores` | Cria autor | admin |
+| PUT | `/autores/:id` | Edita autor | admin |
+| DELETE | `/autores/:id` | Exclui autor | admin |
+| GET | `/livros` | Lista livros | logado |
+| GET | `/livros/:id` | Busca livro | logado |
+| GET | `/livros/:id/emprestimos` | Busca empréstimos do livro | admin |
+| POST | `/livros` | Cria livro | admin |
+| PUT | `/livros/:id` | Edita livro | admin |
+| DELETE | `/livros/:id` | Exclui livro | admin |
+| GET | `/emprestimos` | Lista empréstimos (admin vê todos, usuário só os dele) | logado |
+| GET | `/emprestimos/:id` | Busca empréstimo (só o dono ou admin) | logado |
+| POST | `/emprestimos` | Cria empréstimo para o usuário logado | logado |
+| DELETE | `/emprestimos/:id` | Devolve/exclui empréstimo (só o dono ou admin) | logado |
+| PUT | `/emprestimos/:id` | Edita empréstimo | admin |
+| GET | `/generos` | Lista gêneros | logado |
+| GET | `/generos/:id` | Busca gênero | logado |
+| POST | `/generos` | Cria gênero | admin |
+| PUT | `/generos/:id` | Edita gênero | admin |
+| DELETE | `/generos/:id` | Exclui gênero | admin |
+| GET | `/usuarios` | Lista usuários | admin |
+| GET | `/usuarios/:id` | Busca usuário | admin |
+| PUT | `/usuarios/:id` | Edita usuário | admin |
+| DELETE | `/usuarios/:id` | Exclui usuário | admin |
+
+## Frontend
+
+Fica em `frontend/pages`. Abra o `login.html` com o Live Server com a API rodando na porta 3000.
+Usuário comum vai para o início e os empréstimos, admin vai para o painel de autores, livros e gêneros.
 
 ## Como executar
 
@@ -118,11 +137,13 @@ O projeto permite cadastrar, consultar, editar e excluir informações de autore
 
     npm install
 
-2. Configure a conexão com o banco de dados no arquivo:
+2. Rode o script `config/sql biblioteca.txt` no MySQL
 
-    .env.example (preencha e renomeie para .env)
+3. Configure a conexão com o banco de dados no arquivo:
 
-3. Inicie o servidor:
+    .env.example (preencha e renomeie para .env, os comandos para gerar a CRYPTO_KEY e o JWT_SECRET estão nele)
+
+4. Inicie o servidor:
 
     node server.js
 

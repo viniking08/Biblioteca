@@ -1,6 +1,6 @@
 const usuariosModel = require("../models/usuariosModel");
 const { criptografar } = require("../utils/crypto/criptografia");
-const { gerarHashSenha, verificarHashSenha } = require("../utils/crypto/hash");
+const { gerarHashSenha } = require("../utils/crypto/hash");
 
 async function listar(req, res) {
     try {
@@ -75,36 +75,9 @@ async function excluir(req, res) {
     }
 }
 
-async function login(req, res) {
-    try {
-        const { email, senha } = req.body;
-
-        const usuario = await usuariosModel.buscarPorEmail(email);
-
-        const senhaCorreta = usuario && await verificarHashSenha(senha, {
-            saltArmazenado: usuario.senhaSalt,
-            senhaHashGuardado: usuario.senhaHash
-        });
-
-        if (!senhaCorreta) {
-            return res.status(401).json({ erro: "E-mail ou senha inválidos" });
-        }
-
-        res.json({
-            id: usuario.id,
-            nomeCompleto: usuario.nomeCompleto,
-            email: usuario.email
-        });
-    } catch (erro) {
-        res.status(500).json({ erro: "Erro ao fazer login" });
-    }
-}
-
 module.exports = {
     listar,
     buscar,
-    cadastrar,
     editar,
-    excluir,
-    login
+    excluir
 };

@@ -1,11 +1,16 @@
 const express = require("express");
 const router = express.Router();
 const generosController = require("../controllers/generosController");
+const autenticacao = require("../middleware/autenticacaoMiddleware");
+const autorizacao = require("../middleware/autorizacaoMiddleware");
 
-router.get("/", generosController.buscarGeneros);
-router.get("/:id", generosController.buscarGenerosPorId);
-router.post("/", generosController.criarGeneros);
-router.put("/:id", generosController.editarGeneros);
-router.delete("/:id", generosController.excluirGeneros);
+// consultar (qualquer usuario logado)
+router.get("/", autenticacao, generosController.buscarGeneros);
+router.get("/:id", autenticacao, generosController.buscarGenerosPorId);
+
+// gerenciar (so admin)
+router.post("/", autenticacao, autorizacao("admin"), generosController.criarGeneros);
+router.put("/:id", autenticacao, autorizacao("admin"), generosController.editarGeneros);
+router.delete("/:id", autenticacao, autorizacao("admin"), generosController.excluirGeneros);
 
 module.exports = router;
